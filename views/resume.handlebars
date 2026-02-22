@@ -1,0 +1,163 @@
+<div class="resume-wrapper">
+    <div class="container">
+        <!-- Profile Section -->
+        <div class="profile-section">
+            <div class="profile-grid">
+                <div class="profile-image-frame">
+                    <img src="{{profileImage}}" alt="{{name}}" class="profile-image">
+                </div>
+                <div>
+                    <h1 class="profile-name">{{name}}</h1>
+                    <h2 class="profile-title">{{title}}</h2>
+                    <p class="profile-summary">{{summary}}</p>
+                    
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <span class="contact-label">Email</span>
+                            <span class="contact-value">{{contact.email}}</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Phone</span>
+                            <span class="contact-value">{{contact.phone}}</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Location</span>
+                            <span class="contact-value">{{contact.location}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience Section -->
+        {{#section "Professional Experience"}}
+            {{#each experience}}
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="experience-image">
+                        <img src="{{image}}" alt="{{company}}">
+                    </div>
+                    <div>
+                        <h3 class="experience-role">{{title}}</h3>
+                        <div class="experience-company">{{company}}</div>
+                        <div class="experience-company">{{organization}}</div>
+                        <div class="experience-period">{{period}}</div>
+                    </div>
+                </div>
+                <ul class="responsibilities-list">
+                    {{#each responsibilities}}
+                    <li>{{this}}</li>
+                    {{/each}}
+                </ul>
+            </div>
+            {{/each}}
+        {{/section}}
+
+        <!-- Education Section -->
+        {{#section "Education"}}
+            {{#each education}}
+            <div class="education-item">
+                <div class="education-image">
+                    <img src="{{image}}" alt="{{institution}}">
+                </div>
+                <div>
+                    <h3 class="education-degree">{{degree}}</h3>
+                    <div class="education-institution">{{institution}}</div>
+                    <div class="education-year">{{year}}</div>
+                    <div class="education-description">{{description}}</div>
+                </div>
+            </div>
+            {{/each}}
+        {{/section}}
+
+        <!-- Skills Section -->
+        {{#section "Technical Expertise"}}
+            <div class="skills-category">
+                <h3 class="category-title">Technical Skills</h3>
+                <div class="skills-grid">
+                    {{#each skills.technical}}
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-label">{{name}}</span>
+                            <span class="skill-badge">
+                                {{#if (eq level 1)}}Beginner
+                                {{else if (eq level 2)}}Intermediate
+                                {{else if (eq level 3)}}Advanced
+                                {{else}}Expert
+                                {{/if}}
+                            </span>
+                        </div>
+                        <div class="skill-progress-container">
+                            <div class="skill-progress-bar" style="width: {{multiply level 25}}%"></div>
+                        </div>
+                        <div class="skill-keywords">
+                            {{#each keywords}}
+                            <span class="keyword-tag">{{this}}</span>
+                            {{/each}}
+                        </div>
+                    </div>
+                    {{/each}}
+                </div>
+            </div>
+            
+            <div class="skills-category">
+                <h3 class="category-title">Professional Competencies</h3>
+                <div class="competencies-grid">
+                    {{#each skills.soft}}
+                    <span class="competency-tag">{{this}}</span>
+                    {{/each}}
+                </div>
+            </div>
+        {{/section}}
+
+        <!-- Languages Section -->
+        {{#section "Languages"}}
+        <div class="languages-list">
+            {{#each languages}}
+            <div class="language-entry">
+                <div class="language-header">
+                    <span class="language-name">{{name}}</span>
+                    <span class="language-level">{{level}}</span>
+                </div>
+                {{{proficiencyBar proficiency}}}
+            </div>
+            {{/each}}
+        </div>
+        {{/section}}
+
+        <!-- Interests Section -->
+        {{#section "Professional Interests"}}
+        <div class="interests-grid">
+            {{#each interests}}
+            <div class="interest-item">
+                <h4>{{name}}</h4>
+                <p>{{description}}</p>
+            </div>
+            {{/each}}
+        </div>
+        {{/section}}
+
+        <!-- References Section -->
+        {{#section "References"}}
+        <div class="references-list">
+            {{#each references}}
+            <div class="reference-item">
+                <h4 class="reference-name">{{name}}</h4>
+                <div class="reference-title">{{title}}</div>
+                <div class="reference-organization">{{organization}}</div>
+                <div class="reference-contact">
+                    <span class="reference-phone">Phone: {{phone}}</span>
+                    <span class="reference-email">Email: {{email}}</span>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+        {{/section}}
+
+        {{#unless projects.length}}
+        <div class="info-message">
+            <p>Projects portfolio currently under development.</p>
+        </div>
+        {{/unless}}
+    </div>
+</div>

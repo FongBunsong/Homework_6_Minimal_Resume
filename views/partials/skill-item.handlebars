@@ -1,0 +1,11 @@
+{{#if this}}
+<div class="skill-card">
+    <div class="skill-header">
+        <h4 class="skill-name">{{name}}</h4>
+        {{#if keywords}}
+        <span class="skill-keywords">{{join keywords ", "}}</span>
+        {{/if}}
+    </div>
+    {{{skillLevel level}}}
+</div>
+{{/if}}
